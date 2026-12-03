@@ -73,20 +73,22 @@ class BoschEntity(CoordinatorEntity):
     @property
     def device_info(self) -> DeviceInfo:
         """Get attributes about the device."""
-        device_info = DeviceInfo(
-            identifiers=self._domain_identifier,
-            manufacturer=self._gateway.device_model,
-            model=self._gateway.device_type,
-            name=self.device_name,
-            sw_version=self._gateway.firmware,
-            hw_version=self._uuid,
-        )
+        # Device infos are dataclasses since Home Assistant 2026.12: set every field
+        # when creating it, never by key afterwards (stops working in 2027.12)
+        fields: dict = {
+            "identifiers": self._domain_identifier,
+            "manufacturer": self._gateway.device_model,
+            "model": self._gateway.device_type,
+            "name": self.device_name,
+            "sw_version": self._gateway.firmware,
+            "hw_version": self._uuid,
+        }
         if (
             self.coordinator.gateway_device_id
             and self._domain_identifier != {(DOMAIN, self._uuid)}
         ):
-            device_info["via_device_id"] = self.coordinator.gateway_device_id
-        return device_info
+            fields["via_device_id"] = self.coordinator.gateway_device_id
+        return DeviceInfo(**fields)
 
 
 class BoschClimateWaterEntity(BoschEntity):
