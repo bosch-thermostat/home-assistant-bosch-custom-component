@@ -85,7 +85,7 @@ class BoschEntity(CoordinatorEntity):
             self.coordinator.gateway_device_id
             and self._domain_identifier != {(DOMAIN, self._uuid)}
         ):
-            device_info["via_device_id"] = self.coordinator.gateway_device_id
+            device_info.via_device_id = self.coordinator.gateway_device_id
         return device_info
 
 
