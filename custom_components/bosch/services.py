@@ -46,7 +46,14 @@ def find_gateway_entry(
     for target in devices_id:
         device = registry.async_get(target)
         if device:
-            for entry_id in device.config_entries:
+            # A device belongs to one config entry; `config_entries` is deprecated
+            # (stops working in Home Assistant 2027.10)
+            entry_ids = (
+                [device.config_entry_id]
+                if getattr(device, "config_entry_id", None)
+                else list(device.config_entries)
+            )
+            for entry_id in entry_ids:
                 entry = hass.config_entries.async_get_entry(entry_id)
                 if entry and entry.domain == DOMAIN and entry not in config_entries:
                     config_entries.append(entry)
