@@ -6,7 +6,7 @@
   "dependencies": ["network", "persistent_notification"],
   "after_dependencies": ["http", "recorder"],
   "codeowners": ["@pszafer"],
-  "requirements": ["bosch-thermostat-client==0.29.0"],
+  "requirements": ["bosch-thermostat-client==0.29.0", "slixmpp==1.17.0"],
   "version": "0.29.0",
   "zeroconf": ["_buderus._tcp.local."],
   "config_flow": true,

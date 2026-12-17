@@ -38,7 +38,7 @@ jobs:
           # The client version lives in manifest.json and nowhere else. A second
           # pin in a requirements file tests a version the integration does not
           # declare, and says nothing when the two drift apart.
-          pip install "$(python -c 'import json; print(json.load(open("custom_components/bosch/manifest.json"))["requirements"][0])')"
+          python -c 'import json, subprocess, sys; subprocess.check_call([sys.executable, "-m", "pip", "install", *json.load(open("custom_components/bosch/manifest.json"))["requirements"]])'
 
       - name: Run tests
         run: |
@@ -66,7 +66,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r tests/requirements.txt
-          pip install "$(python -c 'import json; print(json.load(open("custom_components/bosch/manifest.json"))["requirements"][0])')"
+          python -c 'import json, subprocess, sys; subprocess.check_call([sys.executable, "-m", "pip", "install", *json.load(open("custom_components/bosch/manifest.json"))["requirements"]])'
 
       - name: Run tests
         run: python3 -m pytest --tb=short -q tests
