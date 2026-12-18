@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 from .statistic_helper import StatisticHelper
 
 from ..const import VALUE
+from homeassistant.components.sensor import SensorStateClass
 from homeassistant.components.recorder.models import (
     StatisticData,
     timestamp_to_datetime_or_none,
@@ -74,8 +75,12 @@ class RecordingSensor(StatisticHelper):
 
     @property
     def last_reset(self) -> datetime | None:
-        """Start of the hour the value covers (state_class total)."""
-        if self._new_stats_api:
+        """Start of the hour the value covers.
+
+        Home Assistant refuses last_reset unless state_class is total, and the
+        temperature recording sensors are measurements (#606).
+        """
+        if self._new_stats_api or self.state_class != SensorStateClass.TOTAL:
             return None
         row = self._current_row()
         return row["d"] if row else self._last_full_hour()
