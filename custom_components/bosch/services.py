@@ -31,7 +31,10 @@ SERVICE_GET_SCHEMA = SERVICE_INTEGRATION_SCHEMA.extend({vol.Required("path"): st
 SERVICE_FETCH_RANGE_SCHEMA = SERVICE_INTEGRATION_SCHEMA.extend(
     {vol.Required("day"): cv.date, vol.Required("statistic_id"): str}
 )
-SERVICE_PUT_STRING_SCHEMA = SERVICE_GET_SCHEMA.extend({vol.Required(VALUE): str})
+# Accept plain text and also native lists/objects (e.g. daily programs).
+SERVICE_PUT_STRING_SCHEMA = SERVICE_GET_SCHEMA.extend(
+    {vol.Required(VALUE): vol.Any(str, list, dict)}
+)
 SERVICE_PUT_FLOAT_SCHEMA = SERVICE_GET_SCHEMA.extend(
     {vol.Required(VALUE): vol.Or(int, float)}
 )
